@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-spc-gbt-adapter-hero-en-dark.webp">
-  <img src="docs/assets/dsh-spc-gbt-adapter-hero-en-light.webp" width="100%" alt="dsh-spc-gbt-adapter: a la izquierda el nombre del plugin y dos frases de valor; a la derecha, la carta de límites de la fila 1 del registro (Xbar-R-001, n = 5, línea central 10.0000, UCL 10.2885, LCL 9.7115) con la tabla de coeficientes A2/D3/D4; debajo, las tarjetas SP-001 y SP-005 de esa misma ejecución y la línea del informe issues 1 · skipped 1 — el veredicto queda en manos del revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-light.webp" width="100%" alt="dsh-spc-gbt-adapter: a la izquierda el nombre del plugin y dos frases de valor; a la derecha, la carta de límites de la fila 1 del registro (Xbar-R-001, n = 5, línea central 10.0000, UCL 10.2885, LCL 9.7115) con la tabla de coeficientes A2/D3/D4; debajo, las tarjetas SP-001 y SP-005 de esa misma ejecución y la línea del informe issues 1 · skipped 1 — el veredicto queda en manos del revisor">
 </picture>
 
 # dsh-spc-gbt-adapter
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-spc-gbt-adapter
 El material es JSON o YAML; la herramienta lee el `file` o el `material` que le pasas y nunca modifica el original. Excel puede convertirse antes a JSON/YAML, también en el chat si la plataforma lo permite.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-spc-gbt-adapter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-spc-gbt-adapter-flow-v5-light.svg" width="100%" alt="Estructura de dsh-spc-gbt-adapter: el canal del registro y el del paquete de reglas confluyen en una compuerta runTableCheck que separa, según si la regla puede ejecutarse, en issues[] (ejecutadas) y skipped[] (con motivo); ambas columnas forman un mismo libro de resultados que buildView proyecta, y un motivo de skipped vuelve al paquete de reglas para volver a ejecutar">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-flow-v5-light.svg" width="100%" alt="Estructura de dsh-spc-gbt-adapter: el canal del registro y el del paquete de reglas confluyen en una compuerta runTableCheck que separa, según si la regla puede ejecutarse, en issues[] (ejecutadas) y skipped[] (con motivo); ambas columnas forman un mismo libro de resultados que buildView proyecta, y un motivo de skipped vuelve al paquete de reglas para volver a ejecutar">
 </picture>
 
-![dsh-spc-gbt-adapter: ejecución real de terminal](docs/assets/dsh-spc-gbt-adapter-demo.gif)
+![dsh-spc-gbt-adapter: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

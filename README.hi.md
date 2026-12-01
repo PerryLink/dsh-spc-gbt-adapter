@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-spc-gbt-adapter-hero-en-dark.webp">
-  <img src="docs/assets/dsh-spc-gbt-adapter-hero-en-light.webp" width="100%" alt="dsh-spc-gbt-adapter: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर रजिस्टर की पंक्ति 1 (Xbar-R-001, n = 5, केंद्र रेखा 10.0000, UCL 10.2885, LCL 9.7115) का सीमा चार्ट और A2/D3/D4 स्थिरांक सारणी; नीचे उसी रन के SP-001 और SP-005 कार्ड तथा रिपोर्ट पंक्ति issues 1 · skipped 1 — निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-light.webp" width="100%" alt="dsh-spc-gbt-adapter: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर रजिस्टर की पंक्ति 1 (Xbar-R-001, n = 5, केंद्र रेखा 10.0000, UCL 10.2885, LCL 9.7115) का सीमा चार्ट और A2/D3/D4 स्थिरांक सारणी; नीचे उसी रन के SP-001 और SP-005 कार्ड तथा रिपोर्ट पंक्ति issues 1 · skipped 1 — निर्णय समीक्षक के पास रहता है">
 </picture>
 
 # dsh-spc-gbt-adapter
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-spc-gbt-adapter
 सामग्री JSON या YAML है; उपकरण आपके द्वारा दिए गए `file` या `material` को पढ़ता है और मूल फ़ाइल कभी नहीं बदलता। Excel को पहले JSON/YAML में बदला जा सकता है, चैट में भी अगर प्लेटफ़ॉर्म साथ दे।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-spc-gbt-adapter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-spc-gbt-adapter-flow-v5-light.svg" width="100%" alt="dsh-spc-gbt-adapter की संरचना: रजिस्टर चैनल और नियम-पैक चैनल एक runTableCheck द्वार में मिलते हैं, जो यह देखकर कि नियम चल सकता है या नहीं, issues[] (चलाए गए) और skipped[] (कारण सहित) में बाँटता है; दोनों स्तंभ एक ही परिणाम-बही बनाते हैं जिसे buildView प्रक्षेपित करता है, और skipped का कारण नियम-पैक में लौटकर पुनः चलने का संकेत देता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-flow-v5-light.svg" width="100%" alt="dsh-spc-gbt-adapter की संरचना: रजिस्टर चैनल और नियम-पैक चैनल एक runTableCheck द्वार में मिलते हैं, जो यह देखकर कि नियम चल सकता है या नहीं, issues[] (चलाए गए) और skipped[] (कारण सहित) में बाँटता है; दोनों स्तंभ एक ही परिणाम-बही बनाते हैं जिसे buildView प्रक्षेपित करता है, और skipped का कारण नियम-पैक में लौटकर पुनः चलने का संकेत देता है">
 </picture>
 
-![dsh-spc-gbt-adapter का असली टर्मिनल रन](docs/assets/dsh-spc-gbt-adapter-demo.gif)
+![dsh-spc-gbt-adapter का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

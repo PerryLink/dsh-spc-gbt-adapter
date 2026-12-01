@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-spc-gbt-adapter-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-spc-gbt-adapter-hero-zh-light.webp" width="100%" alt="dsh-spc-gbt-adapter 配图：左列是插件名与两行价值句；右侧是台账第 1 行（Xbar-R-001，n = 5，中心线 10.0000、UCL 10.2885、LCL 9.7115）的控制限图与 A2/D3/D4 常数表，下方是本次运行的 SP-001 差异卡与 SP-005 skipped 卡，报告行为 issues 1 · skipped 1，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-zh-light.webp" width="100%" alt="dsh-spc-gbt-adapter 配图：左列是插件名与两行价值句；右侧是台账第 1 行（Xbar-R-001，n = 5，中心线 10.0000、UCL 10.2885、LCL 9.7115）的控制限图与 A2/D3/D4 常数表，下方是本次运行的 SP-001 差异卡与 SP-005 skipped 卡，报告行为 issues 1 · skipped 1，结论留给审核人">
 </picture>
 
 # dsh-spc-gbt-adapter
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-spc-gbt-adapter
 
 ## 它是什么
 
-![dsh-spc-gbt-adapter 真实终端运行](docs/assets/dsh-spc-gbt-adapter-demo.gif)
+![dsh-spc-gbt-adapter 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -49,8 +49,8 @@ dsh plugin --profile <name> add dsh-spc-gbt-adapter
 材料是 JSON 或 YAML；工具读取你传入的 `file` 或 `material`，原文件不会被修改。Excel 可先转成 JSON/YAML，对话里也能代转。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-spc-gbt-adapter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-spc-gbt-adapter-flow-v5-light.svg" width="100%" alt="dsh-spc-gbt-adapter 结构图：台账与规则库两条通道汇入 runTableCheck 门控，按能否执行分流成 issues[] 与 skipped[] 两栏，合成同一本结果账本并投影为报告；skipped 的原因可回到规则库重跑">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-flow-v5-light.svg" width="100%" alt="dsh-spc-gbt-adapter 结构图：台账与规则库两条通道汇入 runTableCheck 门控，按能否执行分流成 issues[] 与 skipped[] 两栏，合成同一本结果账本并投影为报告；skipped 的原因可回到规则库重跑">
 </picture>
 
 ## 三步上手
