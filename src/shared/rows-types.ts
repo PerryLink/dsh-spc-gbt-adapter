@@ -88,6 +88,8 @@ export const ENGINE_PARAMETER_KEYS: readonly string[] = [
   'centerField',
   'rangeField',
   'sizeField',
+  'chartTypeField',
+  'dispersionChartTypes',
   'cpField',
   'cpkField',
   'uslField',

@@ -4,8 +4,20 @@
  */
 
 import { diffMinutes, parseWallClock } from './datetime.ts'
-import { filled, locatorOf, numberOf, optionalNumber, str, valueOf } from './rows-helpers.ts'
+import { filled, locatorOf, numberOf, optionalNumber, str, stringList, valueOf } from './rows-helpers.ts'
 import type { CheckContext } from './rows-helpers.ts'
+
+/**
+ * Normalise a chart-type cell for comparison.
+ *
+ * `R`, `R chart`, `R-chart` and `R图` all name the dispersion chart, while
+ * `Xbar-R` must not: only the whole cell is compared, so the pair chart's name
+ * cannot be mistaken for the R chart itself. Case, spaces and hyphen/underscore
+ * separators are the only things normalised away.
+ */
+function normaliseChartType(value: string): string {
+  return value.trim().toLowerCase().replace(/[\s\-_/\\（）()]+/g, '')
+}
 
 /** `capabilityIndex` — Cp and Cpk must follow from the limits, the mean and sigma. */
 export function capabilityIndex(ctx: CheckContext): void {
@@ -73,6 +85,14 @@ export function capabilityIndex(ctx: CheckContext): void {
 /**
  * `controlLimits` — the limits must follow from the centre line, the dispersion
  * statistic and the chart constants declared in the rule pack.
+ *
+ * Which formula a row needs is a property of the chart type, not of the
+ * constants: every n in an X̄-R table carries A₂, D₃ and D₄ at once, so "does
+ * this tier have an a2" is true for an R-chart row as well. The pack therefore
+ * names the column that records the chart type (`chartTypeField`) and the cell
+ * values that mean "dispersion chart" (`dispersionChartTypes`); a matching row
+ * is checked with D₄/D₃, every other row with A₂. A pack that ships no a2 at all
+ * keeps the old behaviour of treating its table as dispersion-only.
  */
 export function controlLimits(ctx: CheckContext): void {
   const centerField = str(ctx.params, 'centerField')
@@ -80,6 +100,12 @@ export function controlLimits(ctx: CheckContext): void {
   const uclField = str(ctx.params, 'uclField')
   const lclField = str(ctx.params, 'lclField')
   const sizeField = str(ctx.params, 'sizeField')
+  const chartTypeField = str(ctx.params, 'chartTypeField')
+  const dispersionTypes = new Set(
+    stringList(ctx.params, 'dispersionChartTypes', [])
+      .map((value) => normaliseChartType(value))
+      .filter((value) => value !== ''),
+  )
   const rawTable = ctx.params.coefficients
   if (uclField === '' || lclField === '' || (centerField === '' && rangeField === '')) {
     ctx.skip('规则库未配置 centerField/rangeField 或控制限字段，本条不执行')
@@ -115,15 +141,44 @@ export function controlLimits(ctx: CheckContext): void {
       )
       continue
     }
-    const center = centerField === '' ? undefined : numberOf(valueOf(ctx.input, row, centerField))
-    const dispersion = rangeField === '' ? undefined : numberOf(valueOf(ctx.input, row, rangeField))
-    if (center === undefined || dispersion === undefined) continue
-    checked += 1
     const a2 = typeof coefficients.a2 === 'number' ? coefficients.a2 : undefined
     const d3 = typeof coefficients.d3 === 'number' ? coefficients.d3 : 0
-    const d4 = typeof coefficients.d4 === 'number' ? coefficients.d4 : 0
-    const expectedUcl = a2 !== undefined ? center + a2 * dispersion : d4 * dispersion
-    const expectedLcl = a2 !== undefined ? center - a2 * dispersion : d3 * dispersion
+    const d4 = typeof coefficients.d4 === 'number' ? coefficients.d4 : undefined
+    const chartType = chartTypeField === ''
+      ? undefined
+      : valueOf(ctx.input, row, chartTypeField)
+    const isDispersionChart = chartType !== undefined
+      && dispersionTypes.has(normaliseChartType(chartType))
+    const center = centerField === '' ? undefined : numberOf(valueOf(ctx.input, row, centerField))
+    const dispersion = rangeField === '' ? undefined : numberOf(valueOf(ctx.input, row, rangeField))
+    // A dispersion chart is plotted from the range alone; the centre line is the
+    // average range and is not required to recompute UCL/LCL from D₄/D₃. A mean
+    // chart without a centre line cannot be checked at all.
+    if (dispersion === undefined) continue
+    if (!isDispersionChart && a2 !== undefined && center === undefined) continue
+    checked += 1
+    let expectedUcl: number
+    let expectedLcl: number
+    if (isDispersionChart || a2 === undefined) {
+      if (d4 === undefined) {
+        // Never fall back to the mean formula (or to zero) when the pack lacks
+        // the constants this row needs: that is the silent pass this family bans.
+        ctx.add(
+          locatorOf(row.row, uclField),
+          `第 ${row.row} 行的控制图类型「${chartType ?? ''}」按极差图核对，但系数表该档位没有 d4`,
+          '极差图的控制限应由 D₄、D₃ 与极差算出',
+          '在规则的 coefficients 中补齐该档位的 d3/d4；本条不静默跳过',
+        )
+        continue
+      }
+      expectedUcl = d4 * dispersion
+      expectedLcl = d3 * dispersion
+    } else {
+      // Unreachable: rows without a centre line took the `continue` above.
+      if (center === undefined) continue
+      expectedUcl = center + a2 * dispersion
+      expectedLcl = center - a2 * dispersion
+    }
     const actualUcl = numberOf(valueOf(ctx.input, row, uclField))
     const actualLcl = numberOf(valueOf(ctx.input, row, lclField))
     if (actualUcl === undefined || actualLcl === undefined) {
@@ -140,7 +195,9 @@ export function controlLimits(ctx: CheckContext): void {
     ctx.add(
       locatorOf(row.row, uclField),
       `第 ${row.row} 行控制限为 [${round(actualLcl)}, ${round(actualUcl)}]，而按系数表应为 [${round(expectedLcl)}, ${round(expectedUcl)}]`,
-      `控制限应等于中心线与系数、极差的组合（子组大小 ${key} 对应系数 ${JSON.stringify(coefficients)}）`,
+      `控制限应等于${isDispersionChart || a2 === undefined
+        ? 'D₄·R̄ 与 D₃·R̄'
+        : 'X̿ ± A₂·R̄'}（子组大小 ${key} 对应系数 ${JSON.stringify(coefficients)}）`,
       '核对子组大小、极差与控制限的取数；本条只按配置的系数表做算术核对，不判断过程是否受控',
     )
   }

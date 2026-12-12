@@ -76,6 +76,10 @@ rules:
         uclField: ucl
         lclField: lcl
         sizeField: sampleSize
+        # 一行按哪种公式核对，由「控制图类型」整格的值决定；不能用「该档有没有 a2」判，
+        # 因为 X̄-R 常数表每一档都同时带 A₂、D₃、D₄（见 note）。
+        chartTypeField: chartType
+        dispersionChartTypes: ['R', 'R chart', 'R-chart', 'R图', '极差', '极差图']
         coefficients:
           2: { a2: 1.88, d3: 0, d4: 3.267 }
           3: { a2: 1.023, d3: 0, d4: 2.574 }
@@ -92,6 +96,12 @@ rules:
       R 图的控制限为 UCL = D₄·R̄，LCL = D₃·R̄。
       系数 A₂、D₃、D₄ 是**随子组大小 n 变化的数学常数**，与行业无关，故可按通用常数表固化；
       本次未取得现行标准逐字条文，故封顶 warn。
+      ⚠️ **分支由「控制图类型」决定，不由系数表决定**：X̄-R 常数表每一档都同时带
+      A₂、D₃、D₄，若用「有没有 a2」判分支，R 图行会永远按 X̄ 公式核对并误报。
+      因此 `chartTypeField` 指向控制图类型列，`dispersionChartTypes` 列出按 D₄/D₃
+      核对的类型（R、R chart、R图、极差、极差图）；**其余类型一律按 A₂ 核对**。
+      控制图类型为空或不在 `dispersionChartTypes` 中时按 A₂ 核对——此时合规的 R 图行
+      仍会被报出，请先按 SP-001 补填控制图类型，或把该写法加进这个列表。
       ⚠️ **本条只按 X̄-R 图的系数表核对**：若台账用的是 X̄-s 图、单值移动极差（I-MR）图、
       p 图或 c 图，其系数与算法完全不同，本条会报差异——此时请停用本条，
       或把 coefficients 换成相应图种的系数表（改规则库即可，无需改代码）。
