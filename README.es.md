@@ -11,7 +11,7 @@
 
 Un verificador de registros de cartas de control convencionales para DeepSeek Harness: lee un registro de cartas de control, aplica 7 reglas a la coherencia aritmética y de tabla de constantes de sus límites, línea central y Cp/Cpk, y solo enumera diferencias; nunca decide si un proceso está bajo control.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
