@@ -47,9 +47,9 @@ El material es JSON o YAML; la herramienta lee el `file` o el `material` que le 
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-flow-v5-light.svg" width="100%" alt="Estructura de dsh-spc-gbt-adapter: el canal del registro y el del paquete de reglas confluyen en una compuerta runTableCheck que separa, según si la regla puede ejecutarse, en issues[] (ejecutadas) y skipped[] (con motivo); ambas columnas forman un mismo libro de resultados que buildView proyecta, y un motivo de skipped vuelve al paquete de reglas para volver a ejecutar">
 </picture>
 
-![dsh-spc-gbt-adapter: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-demo.gif)
+![dsh-spc-gbt-adapter: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 
@@ -129,7 +129,7 @@ Los nombres de columna se comparan sin distinguir mayúsculas y ignorando espaci
 | `SP-006` | la carta nombra su producto y su proceso | warn | principio |
 | `SP-007` | el tamaño del subgrupo está cubierto por la tabla de constantes | warn | principio |
 
-### Una ejecución real
+### Una mockup ilustrativo (salida real renderizada)
 
 **Herramienta** `spc_gbt_adapter`
 

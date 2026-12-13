@@ -7,7 +7,7 @@
 
 # dsh-spc-gbt-adapter
 
-Current version `0.2.16`.
+Current version `0.2.17`.
 
 **Check a control-chart register before it reaches review — which row, which column, what differs, item by item.**
 
@@ -49,9 +49,9 @@ The material is JSON or YAML; the tool reads the `file` or `material` you pass a
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-flow-v5-light.svg" width="100%" alt="dsh-spc-gbt-adapter structure: the ledger channel and the rule-pack channel merge into one runTableCheck gate, which splits by whether a rule can run at all into issues[] (executed) and skipped[] (reason stated); both columns form one result ledger projected by buildView, and a skipped reason returns to the rule pack for a re-run">
 </picture>
 
-![dsh-spc-gbt-adapter: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-demo.gif)
+![dsh-spc-gbt-adapter: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ## Three-step setup
 
