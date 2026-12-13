@@ -16,5 +16,55 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": false,
+      "input": "samples/quickstart/input/SP-001-unsafe.json",
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:40:51.208Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-spc-gbt-adapter-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/toolview-spc-gbt-adapter-20261213/session.v4.jsonl",
+      "tool": "spc_gbt_adapter",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/spec-dsh-spc-gbt-adapter.json",
+      "session_builder": "make-session.mjs (validated through the shipped v4 reader restoreReleasedV4Artifact) then build-sessions.mjs into an isolated DSH_HOME",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/scripts/capture-real.mjs <token-url-file> toolview-spc-gbt-adapter-20261213 spc_gbt_adapter 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/shots/dsh-spc-gbt-adapter-tool-card-2026-12-13.png 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/facts/facts-dsh-spc-gbt-adapter.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"spc_gbt_adapter\"]",
+        "card_state_ok": "[data-tool=\"spc_gbt_adapter\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"spc_gbt_adapter\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "locator([data-tool=\"spc_gbt_adapter\"]) count == 1",
+        "card data-state == \"ok\"",
+        "card innerText contains \"spc_gbt_adapter\"",
+        "card innerText contains \"samples/quickstart/input/SP-001-unsafe.json\"",
+        "card innerText contains \"# dsh-spc-gbt-adapter 检查结果\"",
+        "card innerText contains \"统计：错误 0 · 提示 1 · 参考 0\"",
+        "card innerText contains \"## 差异明细\"",
+        "card innerText contains \"### warn（1 条）\"",
+        "card innerText contains \"`SP-001` [第1行 · 字段 characteristic]\"",
+        "card innerText contains \"## 未执行的检查\"",
+        "card innerText contains \"`SP-005`\"",
+        "session fixture carries 1 tool/result text(s) byte-identical to tool.output.render()",
+        "0 page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "3f89c80d586e3d762dfc8eed866261d9a0bf74e2915472c7cd66fb7b7f3a088e",
+      "image_bytes": 118224,
+      "session_fixture_sha256": "fab7006f7de92b92374356ce4e9df630e8f289f7798017e44dcbf3a9b63459d1",
+      "spec_sha256": "c1fe239cbdc45ae63abbfe59efa54f4fd02d9928095c962f882780139cee5404",
+      "alt": "dsh-spc-gbt-adapter real tool-result card: the spc_gbt_adapter call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine check report (one warn difference: SP-001 has both `characteristic` and `chartType` empty; one further check is recorded as not executed)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>spc_gbt_adapter</code> tool result — the input is the repo's own bundled sample <code>samples/quickstart/input/SP-001-unsafe.json</code> and the output is the tool's genuine check report (one warn difference: SP-001 has both `characteristic` and `chartType` empty; one further check is recorded as not executed). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png"
 }

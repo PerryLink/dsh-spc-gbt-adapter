@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-light.webp" width="100%" alt="dsh-spc-gbt-adapter: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर रजिस्टर की पंक्ति 1 (Xbar-R-001, n = 5, केंद्र रेखा 10.0000, UCL 10.2885, LCL 9.7115) का सीमा चार्ट और A2/D3/D4 स्थिरांक सारणी; नीचे उसी रन के SP-001 और SP-005 कार्ड तथा रिपोर्ट पंक्ति issues 1 · skipped 1 — निर्णय समीक्षक के पास रहता है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png" width="100%" alt="dsh-spc-gbt-adapter का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में spc_gbt_adapter कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और जाँच रिपोर्ट (एक warn अंतर: SP-001 में characteristic और chartType दोनों खाली; साथ में 1 जाँच अ-निष्पादित दर्ज)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>spc_gbt_adapter</code> टूल-परिणाम का Web UI रेंडर — इनपुट रेपो में शामिल नमूना <code>samples/quickstart/input/SP-001-unsafe.json</code> है और आउटपुट जाँच रिपोर्ट (एक warn अंतर: SP-001 में characteristic और chartType दोनों खाली; साथ में 1 जाँच अ-निष्पादित दर्ज)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-spc-gbt-adapter
 
-वर्तमान संस्करण `0.2.18`।
+वर्तमान संस्करण `0.2.19`।
 
 **नियंत्रण चार्ट रजिस्टर समीक्षा तक पहुँचने से पहले जाँचें — कौन-सी पंक्ति, कौन-सा कॉलम, क्या अंतर है, एक-एक करके।**
 
@@ -342,7 +341,7 @@ node samples/quickstart/run.mjs --check        # साथ दिया नम�
 | `rules/evidence/` | पैक के हर उद्धरण का सत्यापन रिकॉर्ड |
 | `tests/` | vitest; हर नियम के लिए अनुरूप/उल्लंघन फ़िक्स्चर की जोड़ी |
 
-साथ दिए नमूने का परिणाम `samples/quickstart/expected/result.json` से मिलाया जा सकता है; स्क्रीनशॉट [`docs/assets/quickstart.png`](docs/assets/quickstart.png) में है। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनती हैं और दोबारा चलाई जा सकती हैं — hero बैनर के लिए Pillow, संरचना आरेख के लिए हाथ से लिखा SVG; पुराना एक-रूप प्रवाह आरेख और डेमो छवियाँ बाहरी लिंक के लिए `docs/assets/` में रहती हैं, जबकि README केवल नए hero और flow-v5 आरेख का संदर्भ देते हैं, दोनों हल्के और गहरे रूप में।
+साथ दिए नमूने का परिणाम `samples/quickstart/expected/result.json` से मिलाया जा सकता है; स्क्रीनशॉट [`docs/assets/quickstart.png`](docs/assets/quickstart.png) में है। README का hero अब **वास्तविक टूल-परिणाम कार्ड स्क्रीनशॉट** है, `docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png`: `spc_gbt_adapter` रेपो में शामिल नमूने `samples/quickstart/input/SP-001-unsafe.json` पर वास्तव में चलाया गया (`tool.execute()` + `tool.output.render()` का स्थानीय निष्पादन, `samples/quickstart/run.mjs` वाला ही निर्माण-पथ); इसका आउटपुट `make-session.mjs` से होस्ट-सत्यापित v4 सत्र fixture बना, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। संरचना आरेख अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनता है (हाथ से लिखा SVG, हल्का/गहरा, दोबारा चलाया जा सकता है); पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ## परिवार और आभार
 

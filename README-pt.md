@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-light.webp" width="100%" alt="dsh-spc-gbt-adapter: à esquerda o nome do plugin e duas frases de valor; à direita, a carta de limites da linha 1 do registro (Xbar-R-001, n = 5, linha central 10.0000, UCL 10.2885, LCL 9.7115) com a tabela de coeficientes A2/D3/D4; abaixo, os cartões SP-001 e SP-005 dessa mesma execução e a linha do relatório issues 1 · skipped 1 — o veredito fica com o revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-spc-gbt-adapter: a chamada spc_gbt_adapter expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de verificação (uma diferença warn: SP-001 tem characteristic e chartType vazios; além disso 1 verificação registada como não executada)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>spc_gbt_adapter</code> — a entrada é a amostra incluída no repositório <code>samples/quickstart/input/SP-001-unsafe.json</code> e a saída é o relatório de verificação (uma diferença warn: SP-001 tem characteristic e chartType vazios; além disso 1 verificação registada como não executada). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-spc-gbt-adapter
 
-Versão atual `0.2.18`.
+Versão atual `0.2.19`.
 
 **Verifique o registro de cartas de controlo antes de ele chegar à revisão: qual linha, qual coluna, o que difere, item por item.**
 
@@ -342,7 +341,7 @@ Estrutura de diretórios:
 | `rules/evidence/` | O registo de verificação de cada citação que o pacote faz |
 | `tests/` | vitest; cada regra tem um par de fixtures conforme/violador |
 
-O resultado do exemplo incluído pode ser comparado com `samples/quickstart/expected/result.json`; a captura está em [`docs/assets/quickstart.png`](docs/assets/quickstart.png). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) e podem ser executadas de novo —Pillow para o banner hero, SVG escrito à mão para o diagrama de estrutura; o antigo diagrama de fluxo de uma só variante e as imagens de demonstração ficam em `docs/assets/` para ligações externas, enquanto os README só referenciam o novo hero e o diagrama flow-v5, cada um em claro e escuro.
+O resultado do exemplo incluído pode ser comparado com `samples/quickstart/expected/result.json`; a captura está em [`docs/assets/quickstart.png`](docs/assets/quickstart.png). O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png`: `spc_gbt_adapter` foi executada de verdade sobre a amostra incluída no repositório `samples/quickstart/input/SP-001-unsafe.json` (execução local de `tool.execute()` + `tool.output.render()`, o mesmo caminho de construção de `samples/quickstart/run.mjs`); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). O diagrama de estrutura continua a ser gerado por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito à mão, claro e escuro, pode ser executado de novo); os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ## Família e agradecimentos
 

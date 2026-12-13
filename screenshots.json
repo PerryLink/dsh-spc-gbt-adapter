@@ -12,5 +12,44 @@
     "alt": "Animated dsh-spc-gbt-adapter terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-spc-gbt-adapter real tool-result card: the spc_gbt_adapter call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine check report (one warn difference: SP-001 has both `characteristic` and `chartType` empty; one further check is recorded as not executed)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>spc_gbt_adapter</code> tool result — the input is the repo's own bundled sample <code>samples/quickstart/input/SP-001-unsafe.json</code> and the output is the tool's genuine check report (one warn difference: SP-001 has both `characteristic` and `chartType` empty; one further check is recorded as not executed). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "input_constructed": false,
+    "input": "samples/quickstart/input/SP-001-unsafe.json",
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:40:51.208Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/toolview-spc-gbt-adapter-20261213/session.v4.jsonl",
+    "session_id": "toolview-spc-gbt-adapter-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/scripts/capture-real.mjs <token-url-file> toolview-spc-gbt-adapter-20261213 spc_gbt_adapter 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/shots/dsh-spc-gbt-adapter-tool-card-2026-12-13.png 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/facts/facts-dsh-spc-gbt-adapter.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"spc_gbt_adapter\"]",
+      "card_state_ok": "[data-tool=\"spc_gbt_adapter\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"spc_gbt_adapter\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"spc_gbt_adapter\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"spc_gbt_adapter\"",
+      "card innerText contains \"samples/quickstart/input/SP-001-unsafe.json\"",
+      "card innerText contains \"# dsh-spc-gbt-adapter 检查结果\"",
+      "card innerText contains \"统计：错误 0 · 提示 1 · 参考 0\"",
+      "card innerText contains \"## 差异明细\"",
+      "card innerText contains \"### warn（1 条）\"",
+      "card innerText contains \"`SP-001` [第1行 · 字段 characteristic]\"",
+      "card innerText contains \"## 未执行的检查\"",
+      "card innerText contains \"`SP-005`\"",
+      "session fixture carries 1 tool/result text(s) byte-identical to tool.output.render()",
+      "0 page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "3f89c80d586e3d762dfc8eed866261d9a0bf74e2915472c7cd66fb7b7f3a088e",
+    "image_bytes": 118224
   }
 ]

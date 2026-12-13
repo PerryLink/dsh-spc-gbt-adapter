@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.19] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `spc_gbt_adapter` output. The session runs the tool for real on the repo's own `samples/quickstart/input/SP-001-unsafe.json` (one warn difference: SP-001 has both `characteristic` and `chartType` empty; one check recorded as not executed), the same construction path as `samples/quickstart/run.mjs`. `capture.json` / `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.19; new PNG added to `package.json` `files[]`. Generated banner/flow/demo images stay in `docs/assets/` as illustrative mockups. No code/API change.
+
 ## [0.2.18] - 2026-12-13
 
 ### Fixed

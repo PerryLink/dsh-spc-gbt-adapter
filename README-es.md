@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-en-light.webp" width="100%" alt="dsh-spc-gbt-adapter: a la izquierda el nombre del plugin y dos frases de valor; a la derecha, la carta de límites de la fila 1 del registro (Xbar-R-001, n = 5, línea central 10.0000, UCL 10.2885, LCL 9.7115) con la tabla de coeficientes A2/D3/D4; debajo, las tarjetas SP-001 y SP-005 de esa misma ejecución y la línea del informe issues 1 · skipped 1 — el veredicto queda en manos del revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-spc-gbt-adapter: la llamada spc_gbt_adapter expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de comprobación (una diferencia warn: SP-001 tiene characteristic y chartType vacíos; además 1 comprobación registrada como no ejecutada)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>spc_gbt_adapter</code> — la entrada es la muestra incluida en el repositorio <code>samples/quickstart/input/SP-001-unsafe.json</code> y la salida es el informe de comprobación (una diferencia warn: SP-001 tiene characteristic y chartType vacíos; además 1 comprobación registrada como no ejecutada). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-spc-gbt-adapter
 
-Versión actual `0.2.18`.
+Versión actual `0.2.19`.
 
 **Verifica el registro de cartas de control antes de que llegue a revisión: qué fila, qué columna, qué difiere, punto por punto.**
 
@@ -342,7 +341,7 @@ Estructura de directorios:
 | `rules/evidence/` | El registro de verificación de cada cita que hace el paquete |
 | `tests/` | vitest; cada regla tiene un par de fixtures conforme/violante |
 
-El resultado del ejemplo incluido puede compararse con `samples/quickstart/expected/result.json`; la captura está en [`docs/assets/quickstart.png`](docs/assets/quickstart.png). Las imágenes del README se generan de forma programática con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) y se pueden volver a ejecutar —Pillow para el banner hero, SVG escrito a mano para el diagrama de estructura; el antiguo diagrama de flujo de una sola variante y las imágenes de demostración se conservan en `docs/assets/` para enlaces externos, mientras que los README solo referencian el nuevo hero y el diagrama flow-v5, cada uno en claro y oscuro.
+El resultado del ejemplo incluido puede compararse con `samples/quickstart/expected/result.json`; la captura está en [`docs/assets/quickstart.png`](docs/assets/quickstart.png). El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png`: `spc_gbt_adapter` se ejecutó de verdad sobre la muestra incluida en el repositorio `samples/quickstart/input/SP-001-unsafe.json` (ejecución local de `tool.execute()` + `tool.output.render()`, la misma ruta de construcción que `samples/quickstart/run.mjs`); su salida se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH dsh-v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). El diagrama de estructura sigue generándose con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito a mano, claro y oscuro, se puede volver a ejecutar); los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos y siguen siendo mockups ilustrativos.
 
 ## Familia y agradecimientos
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-hero-zh-light.webp" width="100%" alt="dsh-spc-gbt-adapter 配图：左列是插件名与两行价值句；右侧是台账第 1 行（Xbar-R-001，n = 5，中心线 10.0000、UCL 10.2885、LCL 9.7115）的控制限图与 A2/D3/D4 常数表，下方是本次运行的 SP-001 差异卡与 SP-005 skipped 卡，报告行为 issues 1 · skipped 1，结论留给审核人">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-spc-gbt-adapter/main/docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png" width="100%" alt="dsh-spc-gbt-adapter 真实工具结果卡片：DeepSeek Harness Web UI 中 spc_gbt_adapter 工具调用展开后的输入参数与工具真实返回的核对报告（1 条 warn 差异：SP-001 的 characteristic 与 chartType 均为空；另有 1 项检查记入未执行）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>spc_gbt_adapter</code> 工具结果的真实渲染——输入为仓自带样例 <code>samples/quickstart/input/SP-001-unsafe.json</code>，输出是工具真实返回的核对报告（1 条 warn 差异：SP-001 的 characteristic 与 chartType 均为空；另有 1 项检查记入未执行）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-spc-gbt-adapter
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **在控制图台账进入评审之前完成核对——哪一行、哪一栏、差什么，逐条指认。**
 
@@ -342,7 +341,7 @@ node samples/quickstart/run.mjs --check        # 自带样例（先 build）
 | `rules/evidence/` | 每条引文的核验记录 |
 | `tests/` | vitest；每条规则一对合规/违规夹具 |
 
-自带样例的运行结果可对照 `samples/quickstart/expected/result.json`，截图见 [`docs/assets/quickstart.png`](docs/assets/quickstart.png)。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成，可重复执行——hero 横幅用 Pillow 画、结构图用手写 SVG 画；旧版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新的 hero 与 flow-v5 结构图（各含深浅双版）。
+自带样例的运行结果可对照 `samples/quickstart/expected/result.json`，截图见 [`docs/assets/quickstart.png`](docs/assets/quickstart.png)。README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png`：`spc_gbt_adapter` 在仓自带样例 `samples/quickstart/input/SP-001-unsafe.json` 上真实运行（本地执行 `tool.execute()` 与 `tool.output.render()`，与 `samples/quickstart/run.mjs` 同一条构造路径），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，深浅双版，可重复执行）；旧的 hero 横幅、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 家族与致谢
 
