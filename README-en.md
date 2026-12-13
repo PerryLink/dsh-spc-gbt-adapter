@@ -7,7 +7,7 @@
 
 # dsh-spc-gbt-adapter
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Check a control-chart register before it reaches review — which row, which column, what differs, item by item.**
 
@@ -90,7 +90,7 @@ The material is JSON or YAML; the tool reads the `file` or `material` you pass a
    {"rows":[{"mean":"10.00","stdDev":"0.215","usl":"10.60","lsl":"9.40","cp":"0.9302","cpk":"1.50"}]}
    ```
 
-   The report carries `issueCount`, `summary` and `skippedCount`; the item-by-item findings live in `markdown` and `reportJson`. From a source checkout you can run the bundled sample (after a build): `node samples/quickstart/run.mjs --check`, with its input and expected output under `samples/quickstart/`; the terminal screenshot is at [`docs/assets/quickstart.png`](docs/assets/quickstart.png).
+   The report carries `issueCount`, `summary` and `skippedCount`; the item-by-item findings live in `markdown` and `reportJson`. From a source checkout you can run the bundled sample (after a build): `node samples/quickstart/run.mjs --check` (the command exits non-zero if the result differs from `samples/quickstart/expected/result.json`), with its input and expected output under `samples/quickstart/`; the terminal screenshot is at [`docs/assets/quickstart.png`](docs/assets/quickstart.png).
 
 **Uninstall**: `dsh plugin --profile <name> remove dsh-spc-gbt-adapter`.
 

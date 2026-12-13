@@ -7,6 +7,8 @@
 
 # dsh-spc-gbt-adapter
 
+Versão atual `0.2.18`.
+
 **Verifique o registro de cartas de controlo antes de ele chegar à revisão: qual linha, qual coluna, o que difere, item por item.**
 
 Um verificador de registros de cartas de controlo convencionais para o DeepSeek Harness: lê um registro de cartas de controlo, aplica 7 regras à coerência aritmética e de tabela de constantes dos seus limites, linha central e Cp/Cpk, e apenas enumera diferenças; nunca decide se um processo está sob controlo.
@@ -88,7 +90,7 @@ O material é JSON ou YAML; a ferramenta lê o `file` ou o `material` que lhe pa
    {"rows":[{"均值":"10.00","标准差":"0.215","上规格限":"10.60","下规格限":"9.40","Cp":"0.9302","Cpk":"1.50"}]}
    ```
 
-   O relatório traz `issueCount`, `summary` e `skippedCount`; os achados ficam em `markdown` e `reportJson`. A partir de um checkout do código pode executar o exemplo incluído (após compilar): `node samples/quickstart/run.mjs --check`, com a entrada e a saída esperada em `samples/quickstart/`; a captura de terminal está em [`docs/assets/quickstart.png`](docs/assets/quickstart.png).
+   O relatório traz `issueCount`, `summary` e `skippedCount`; os achados ficam em `markdown` e `reportJson`. A partir de um checkout do código pode executar o exemplo incluído (após compilar): `node samples/quickstart/run.mjs --check` (o comando sai com código diferente de 0 se o resultado divergir de `samples/quickstart/expected/result.json`), com a entrada e a saída esperada em `samples/quickstart/`; a captura de terminal está em [`docs/assets/quickstart.png`](docs/assets/quickstart.png).
 
 **Desinstalar**: `dsh plugin --profile <name> remove dsh-spc-gbt-adapter`.
 

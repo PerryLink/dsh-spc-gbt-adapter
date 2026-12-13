@@ -7,6 +7,8 @@
 
 # dsh-spc-gbt-adapter
 
+वर्तमान संस्करण `0.2.18`।
+
 **नियंत्रण चार्ट रजिस्टर समीक्षा तक पहुँचने से पहले जाँचें — कौन-सी पंक्ति, कौन-सा कॉलम, क्या अंतर है, एक-एक करके।**
 
 DeepSeek Harness के लिए पारंपरिक नियंत्रण चार्ट रजिस्टर जाँचकर्ता: एक नियंत्रण चार्ट रजिस्टर पढ़ता है, उसकी सीमाओं, केंद्र रेखा और Cp/Cpk की अंकगणितीय तथा स्थिरांक-सारणी संगति पर 7 नियम लागू करता है, और केवल अंतर सूचीबद्ध करता है; यह कभी तय नहीं करता कि कोई प्रक्रिया नियंत्रण में है या नहीं।
@@ -88,7 +90,7 @@ dsh plugin --profile <name> add dsh-spc-gbt-adapter
    {"rows":[{"均值":"10.00","标准差":"0.215","上规格限":"10.60","下规格限":"9.40","Cp":"0.9302","Cpk":"1.50"}]}
    ```
 
-   रिपोर्ट में `issueCount`, `summary` और `skippedCount` होंगे; निष्कर्ष `markdown` और `reportJson` में मिलेंगे। सोर्स चेकआउट से साथ दिया नमूना चलाया जा सकता है (पहले build): `node samples/quickstart/run.mjs --check`, इनपुट और अपेक्षित आउटपुट `samples/quickstart/` में; टर्मिनल स्क्रीनशॉट [`docs/assets/quickstart.png`](docs/assets/quickstart.png) में है।
+   रिपोर्ट में `issueCount`, `summary` और `skippedCount` होंगे; निष्कर्ष `markdown` और `reportJson` में मिलेंगे। सोर्स चेकआउट से साथ दिया नमूना चलाया जा सकता है (पहले build): `node samples/quickstart/run.mjs --check` (यदि परिणाम `samples/quickstart/expected/result.json` से भिन्न हो तो कमांड ग़ैर-शून्य कोड के साथ बाहर निकलता है), इनपुट और अपेक्षित आउटपुट `samples/quickstart/` में; टर्मिनल स्क्रीनशॉट [`docs/assets/quickstart.png`](docs/assets/quickstart.png) में है।
 
 **अनइंस्टॉल**: `dsh plugin --profile <name> remove dsh-spc-gbt-adapter`।
 

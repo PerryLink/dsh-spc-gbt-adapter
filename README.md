@@ -7,7 +7,7 @@
 
 # dsh-spc-gbt-adapter
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **在控制图台账进入评审之前完成核对——哪一行、哪一栏、差什么，逐条指认。**
 
@@ -90,7 +90,7 @@ dsh plugin --profile <name> add dsh-spc-gbt-adapter
    {"rows":[{"均值":"10.00","标准差":"0.215","上规格限":"10.60","下规格限":"9.40","Cp":"0.9302","Cpk":"1.50"}]}
    ```
 
-   报告里应有 `issueCount`、`summary` 与 `skippedCount`，逐条发现写在 `markdown` 与 `reportJson` 中。源码检出可直接跑自带样例（先构建）：`node samples/quickstart/run.mjs --check`，输入与期望输出在 `samples/quickstart/`；终端截图见 [`docs/assets/quickstart.png`](docs/assets/quickstart.png)。
+   报告里应有 `issueCount`、`summary` 与 `skippedCount`，逐条发现写在 `markdown` 与 `reportJson` 中。源码检出可直接跑自带样例（先构建）：`node samples/quickstart/run.mjs --check`（结果与 `samples/quickstart/expected/result.json` 不一致时该命令以非 0 退出），输入与期望输出在 `samples/quickstart/`；终端截图见 [`docs/assets/quickstart.png`](docs/assets/quickstart.png)。
 
 **卸载**：`dsh plugin --profile <name> remove dsh-spc-gbt-adapter`。
 
