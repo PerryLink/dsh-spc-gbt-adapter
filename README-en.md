@@ -6,7 +6,7 @@
 
 # dsh-spc-gbt-adapter
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Check a control-chart register before it reaches review — which row, which column, what differs, item by item.**
 
