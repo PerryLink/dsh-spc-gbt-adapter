@@ -6,13 +6,13 @@
 
 # dsh-spc-gbt-adapter
 
-Versión actual `0.2.20`.
+Versión actual `0.2.21`.
 
 **Verifica el registro de cartas de control antes de que llegue a revisión: qué fila, qué columna, qué difiere, punto por punto.**
 
 Un verificador de registros de cartas de control convencionales para DeepSeek Harness: lee un registro de cartas de control, aplica 7 reglas a la coherencia aritmética y de tabla de constantes de sus límites, línea central y Cp/Cpk, y solo enumera diferencias; nunca decide si un proceso está bajo control.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
