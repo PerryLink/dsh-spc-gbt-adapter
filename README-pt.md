@@ -6,7 +6,7 @@
 
 # dsh-spc-gbt-adapter
 
-Versão atual `0.2.21`.
+Versão atual `0.2.22`.
 
 **Verifique o registro de cartas de controlo antes de ele chegar à revisão: qual linha, qual coluna, o que difere, item por item.**
 
