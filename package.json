@@ -1,7 +1,7 @@
 {
   "name": "dsh-spc-gbt-adapter",
   "version": "0.2.23",
-  "description": "控制图常数与过程能力指数核对（按 GB/T 17989.2—2020 的常规控制图常数表核对控制限与 Cp/Cpk 的自洽性，仅提示差异，不作出定性结论）",
+  "description": "依据 GB/T 17989.2—2020 常规控制图常数表核对控制图台账的控制限、中心线与 Cp/Cpk 定义式算术自洽性，输出可定位的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,8 +26,8 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
-    "docs/assets/quickstart.png",
-    "docs/assets/dsh-spc-gbt-adapter-tool-card-2026-12-13.png",
+    "docs/*.md",
+    "docs/assets/*",
     "samples",
     "TROUBLESHOOTING.md"
   ],
@@ -67,7 +67,8 @@
     "dsh-plugin",
     "cordis",
     "spc",
-    "gbt"
+    "control-chart",
+    "quality"
   ],
   "author": {
     "name": "PerryLink"
