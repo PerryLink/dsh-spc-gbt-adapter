@@ -1,6 +1,6 @@
 {
   "name": "dsh-spc-gbt-adapter",
-  "version": "0.2.23",
+  "version": "0.2.24",
   "description": "依据 GB/T 17989.2—2020 常规控制图常数表核对控制图台账的控制限、中心线与 Cp/Cpk 定义式算术自洽性，输出可定位的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
