@@ -28,13 +28,22 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline lo
 dsh plugin --profile <name> add dsh-spc-gbt-adapter
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/SP-001-unsafe.json`)*
+
+
 2. Run the bundled minimal sample script from the repository root:
 
 ```bash
 node samples/quickstart/run.mjs --check
 ```
 
-2. Using `samples/quickstart/input/SP-001-unsafe.json`, the expected output reports 1 `warn` (`SP-001`) and 1 `skipped` (`SP-005`, because `threshold` defaults to `0`).
+3. Using `samples/quickstart/input/SP-001-unsafe.json`, the expected output reports 1 `warn` (`SP-001`) and 1 `skipped` (`SP-005`, because `threshold` defaults to `0`).
+
+**First-run chat prompt:** *"Run `dsh-spc-gbt-adapter` on `samples/quickstart/input/SP-001-unsafe.json` to audit X̄-R control-limit math and Cp/Cpk capability indices."*
 
 ![Quickstart output](docs/assets/quickstart.png)
 
