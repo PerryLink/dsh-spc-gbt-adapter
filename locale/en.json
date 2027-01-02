@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "SPC constant check",
-    "description": "Check a control-chart register before it reaches review — which row, which column, what differs, item by item."
+    "description": "Check a control-chart register before it reaches review — which row, which column, what differs, item by item.",
+    "detail": "docs/MARKET-en.md"
   }
 }
